@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<title>Transactions</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<main class="main-content">
+
+<h1>Transaction History</h1>
+
+<div class="table-card">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Type</th>
+<th>Amount</th>
+<th>Date</th>
+</tr>
+
+</thead>
+
+<tbody id="transactionTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+</main>
+
+</div>
+
+<script>
+
+const user =
+JSON.parse(localStorage.getItem("currentUser"));
+
+const table =
+document.getElementById("transactionTable");
+
+if(user && user.transactions){
+
+user.transactions.forEach(tx=>{
+
+table.innerHTML += `
+<tr>
+<td>${tx.type}</td>
+<td>₹${tx.amount}</td>
+<td>${tx.date}</td>
+</tr>
+`;
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

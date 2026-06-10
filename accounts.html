@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>STACKLY BANK | Accounts</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <a href="admin-dashboard.html" class="logo-link">
+
+            <img
+            src="logo blue.webp"
+            alt="STACKLY Logo"
+            class="sidebar-logo">
+
+        </a>
+
+        <ul>
+
+            <li onclick="window.location.href='admin-dashboard.html'">
+
+                <i class="fa-solid fa-chart-line"></i>
+                Dashboard
+
+            </li>
+
+            <li onclick="window.location.href='customers.html'">
+
+                <i class="fa-solid fa-users"></i>
+                Customers
+
+            </li>
+
+            <li class="active">
+
+                <i class="fa-solid fa-building-columns"></i>
+                Accounts
+
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <div>
+
+                <h1>Accounts</h1>
+
+                <p>Customer Bank Accounts</p>
+
+            </div>
+
+        </div>
+
+        <!-- ACCOUNT STATS -->
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <i class="fa-solid fa-building-columns"></i>
+
+                <h3 id="totalAccounts">0</h3>
+
+                <p>Total Accounts</p>
+
+            </div>
+
+        </div>
+
+        <!-- ACCOUNTS TABLE -->
+
+        <div class="section">
+
+            <div class="section-header">
+
+                <h2>All Bank Accounts</h2>
+
+            </div>
+
+            <div class="table-card">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Name</th>
+                            <th>Account Number</th>
+                            <th>Email</th>
+                            <th>Balance</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="accountsTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+const users =
+JSON.parse(localStorage.getItem("users")) || [];
+
+const accountUsers =
+users.filter(u => u.role === "user");
+
+document.getElementById("totalAccounts").innerText =
+accountUsers.length;
+
+const table =
+document.getElementById("accountsTable");
+
+accountUsers.forEach(user => {
+
+table.innerHTML += `
+
+<tr>
+
+<td>${user.name}</td>
+
+<td>${user.accountNumber || "-"}</td>
+
+<td>${user.email}</td>
+
+<td>₹${(user.balance || 0).toLocaleString()}</td>
+
+</tr>
+
+`;
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>STACKLY BANK | Customers</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <a href="admin-dashboard.html" class="logo-link">
+            <img src="logo blue.webp"
+            class="sidebar-logo">
+        </a>
+
+        <ul>
+
+            <li onclick="window.location.href='admin-dashboard.html'">
+                <i class="fa-solid fa-chart-line"></i>
+                Dashboard
+            </li>
+
+            <li class="active">
+                <i class="fa-solid fa-users"></i>
+                Customers
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <div>
+
+                <h1>Customers</h1>
+
+                <p>Registered Users</p>
+
+            </div>
+
+        </div>
+
+        <div class="section">
+
+            <div class="table-card">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Account No</th>
+                            <th>Balance</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="usersTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+const users =
+JSON.parse(localStorage.getItem("users")) || [];
+
+const table =
+document.getElementById("usersTable");
+
+users
+.filter(u => u.role === "user")
+.forEach(user => {
+
+table.innerHTML += `
+
+<tr>
+
+<td>${user.name}</td>
+
+<td>${user.email}</td>
+
+<td>${user.phone || "-"}</td>
+
+<td>${user.accountNumber || "-"}</td>
+
+<td>₹${(user.balance || 0).toLocaleString()}</td>
+
+</tr>
+
+`;
+
+});
+
+</script>
+
+</body>
+</html>
